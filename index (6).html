@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Влияние социальных сетей на современное общество — индивидуальный проект</title>
+<style>
+  :root{
+    --bg:#0e1119;--bg2:#141826;--card:#1a1f30;--card2:#1f2540;--text:#e8eaf2;
+    --muted:#9aa3b8;--accent:#7c6cff;--accent2:#38d0c8;--warm:#ffb454;--danger:#ff6b81;
+    --ok:#4ade80;--radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;line-height:1.65;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:6px;
+    padding:10px 22px;background:rgba(14,17,25,.78);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.07);overflow-x:auto;scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav .logo{
+    font-weight:800;letter-spacing:.5px;white-space:nowrap;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;
+    background-clip:text;color:transparent;margin-right:14px;font-size:15px;
+  }
+  nav a{color:var(--muted);text-decoration:none;font-size:13.5px;padding:7px 13px;border-radius:999px;
+    white-space:nowrap;transition:.25s;border:1px solid transparent}
+  nav a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+  nav a.active{color:#fff;background:linear-gradient(90deg,rgba(124,108,255,.25),rgba(56,208,200,.2));
+    border-color:rgba(124,108,255,.45)}
+  header{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:110px 22px 60px;position:relative;
+    background:
+      radial-gradient(1000px 500px at 15% 10%,rgba(124,108,255,.22),transparent 60%),
+      radial-gradient(900px 480px at 85% 85%,rgba(56,208,200,.16),transparent 60%),var(--bg);
+  }
+  .tag{display:inline-block;padding:7px 18px;border-radius:999px;border:1px solid rgba(124,108,255,.5);
+    color:#cfc9ff;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:26px;
+    background:rgba(124,108,255,.1)}
+  header h1{font-size:clamp(34px,6vw,64px);font-weight:800;line-height:1.12;max-width:1000px;margin-bottom:22px}
+  header h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  header p.sub{max-width:760px;color:var(--muted);font-size:clamp(16px,2vw,19px);margin-bottom:40px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-block;padding:14px 30px;border-radius:999px;text-decoration:none;font-weight:600;
+    font-size:15px;transition:.25s}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),#5a8dff);color:#fff;
+    box-shadow:0 8px 30px rgba(124,108,255,.35)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(124,108,255,.5)}
+  .btn.ghost{border:1px solid rgba(255,255,255,.25);color:var(--text)}
+  .btn.ghost:hover{background:rgba(255,255,255,.07)}
+  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--muted);
+    font-size:13px;animation:bob 1.8s infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,9px)}}
+  section{padding:90px 22px;max-width:1150px;margin:0 auto}
+  .kicker{color:var(--accent2);font-size:13px;letter-spacing:2px;text-transform:uppercase;
+    font-weight:700;margin-bottom:12px}
+  h2{font-size:clamp(26px,4vw,40px);font-weight:800;margin-bottom:16px;line-height:1.2}
+  .lead{color:var(--muted);font-size:17px;max-width:820px;margin-bottom:36px}
+  .num{display:inline-block;font-size:12px;font-weight:800;color:#0e1119;
+    background:linear-gradient(90deg,var(--accent2),var(--accent));padding:4px 12px;border-radius:999px;
+    margin-bottom:10px;letter-spacing:1px}
+  .reveal{opacity:0;transform:translateY(28px);transition:.7s ease}
+  .reveal.on{opacity:1;transform:none}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+    padding:26px;transition:.3s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(124,108,255,.45);background:var(--card2)}
+  .card h3{font-size:19px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .ico{font-size:30px;margin-bottom:12px;display:block}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+  .stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.09);
+    border-radius:var(--radius);padding:30px 24px;text-align:center}
+  .stat .val{font-size:clamp(30px,4vw,44px);font-weight:800;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  .stat .lbl{color:var(--muted);font-size:14px;margin-top:8px}
+  .timeline{position:relative;margin:20px 0 0;padding-left:34px}
+  .timeline:before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--accent),var(--accent2))}
+  .t-item{position:relative;margin-bottom:26px}
+  .t-item:before{content:'';position:absolute;left:-31px;top:7px;width:14px;height:14px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent)}
+  .t-item .year{font-weight:800;color:var(--accent2);font-size:15px}
+  .t-item p{color:var(--muted);font-size:15px}
+  .pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+  .col{border-radius:var(--radius);padding:30px;border:1px solid rgba(255,255,255,.09)}
+  .col.good{background:linear-gradient(165deg,rgba(74,222,128,.09),var(--card))}
+  .col.bad{background:linear-gradient(165deg,rgba(255,107,129,.09),var(--card))}
+  .col h3{font-size:21px;margin-bottom:18px}
+  .col ul{list-style:none}
+  .col li{padding:10px 0 10px 30px;position:relative;color:var(--muted);font-size:15px;
+    border-bottom:1px dashed rgba(255,255,255,.08)}
+  .col li:last-child{border-bottom:none}
+  .col.good li:before{content:'✔';position:absolute;left:0;color:var(--ok);font-weight:700}
+  .col.bad li:before{content:'✖';position:absolute;left:0;color:var(--danger);font-weight:700}
+  .col li b{color:var(--text)}
+  .tablewrap{overflow-x:auto;border-radius:var(--radius);border:1px solid rgba(255,255,255,.1)}
+  table{width:100%;border-collapse:collapse;min-width:640px}
+  th,td{padding:13px 16px;text-align:left;font-size:14.5px}
+  thead th{background:var(--card2);color:var(--accent2);font-weight:700;letter-spacing:.4px}
+  tbody tr{background:var(--card)}
+  tbody tr:nth-child(even){background:#171c2c}
+  tbody tr:hover{background:rgba(124,108,255,.1)}
+  td{color:var(--muted)} td:first-child{color:var(--text);font-weight:600}
+  .quote{border-left:4px solid var(--accent);background:var(--card);border-radius:0 var(--radius) var(--radius) 0;
+    padding:24px 28px;font-size:18px;font-style:italic;color:#dfe3ef;margin:34px 0;max-width:900px}
+  .quote span{display:block;margin-top:10px;font-size:14px;color:var(--muted);font-style:normal}
+  .recs{counter-reset:rec}
+  .rec{display:flex;gap:18px;align-items:flex-start;background:var(--card);
+    border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:20px 24px;margin-bottom:14px;
+    transition:.3s}
+  .rec:hover{border-color:var(--accent2)}
+  .rec:before{counter-increment:rec;content:counter(rec);min-width:40px;height:40px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:17px}
+  .rec b{display:block;margin-bottom:4px}
+  .rec p{color:var(--muted);font-size:15px}
+  .final{background:linear-gradient(135deg,rgba(124,108,255,.18),rgba(56,208,200,.14));
+    border:1px solid rgba(124,108,255,.4);border-radius:24px;padding:44px 36px;text-align:center}
+  .final h2{margin-bottom:14px}
+  .final p{max-width:780px;margin:0 auto;color:#dfe3ef;font-size:17px}
+  .bar-row{margin-bottom:16px}
+  .bar-row .b-lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.2s ease}
+  footer{text-align:center;padding:44px 22px;color:var(--muted);font-size:14px;
+    border-top:1px solid rgba(255,255,255,.07);margin-top:60px}
+  footer .up{display:inline-block;margin-top:14px;color:var(--accent2);text-decoration:none;font-weight:600}
+  @media(max-width:640px){section{padding:64px 16px}nav{padding:10px 12px}.rec{flex-direction:row}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <span class="logo">SOCNET · PROJECT</span>
+  <a href="#b1">Введение</a><a href="#b2">Что такое соцсети</a><a href="#b3">История</a>
+  <a href="#b4">Цифры</a><a href="#b5">Влияние</a><a href="#b6">Подростки</a><a href="#b7">Безопасность</a>
+  <a href="#b8">Экономика</a><a href="#b9">Исследование</a><a href="#b10">Рекомендации</a>
+  <a href="#b11">Заключение</a>
+</nav>
+
+<header>
+  <span class="tag">Индивидуальный проект</span>
+  <h1>Влияние социальных сетей<br>на <span class="grad">современное общество</span></h1>
+  <p class="sub">Более 5 миллиардов людей проводят в социальных сетях свыше двух часов в день. Что это даёт обществу — и чего оно при этом теряет? Разбираем по фактам, цифрам и результатам собственного исследования.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#b1">Начать изучение</a>
+    <a class="btn ghost" href="#b10">Сразу к рекомендациям</a>
+  </div>
+  <div class="scroll-hint">↓ листайте вниз</div>
+</header>
+
+<section id="b1">
+  <span class="num">БЛОК 01</span>
+  <h2>Введение: почему эта тема важна</h2>
+  <p class="lead">Ни одна технология последних двадцати лет не изменила повседневность так глубоко, как социальные сети. Они превратились из вспомогательного средства связи в полноценную среду обитания: там мы узнаём новости, учимся, работаем, покупаем и строим отношения.</p>
+  <div class="grid g3">
+    <div class="card reveal"><span class="ico">⚖️</span><h3>Проблема</h3><p>Противоречие между огромными возможностями соцсетей и реальными рисками для психики, образования и общения человека.</p></div>
+    <div class="card reveal"><span class="ico">🎯</span><h3>Цель работы</h3><p>Изучить влияние социальных сетей на общество, выявить положительные и отрицательные стороны, разработать рекомендации по грамотному использованию.</p></div>
+    <div class="card reveal"><span class="ico">💡</span><h3>Гипотеза</h3><p>Соцсети оказывают двойственное влияние: при грамотном использовании расширяют возможности человека, при неумеренном — наносят вред психике, учёбе и общению.</p></div>
+  </div>
+</section>
+
+<section id="b2">
+  <span class="num">БЛОК 02</span>
+  <h2>Что такое социальная сеть</h2>
+  <p class="lead">Онлайн-платформа, которая позволяет создавать личный профиль, устанавливать связи с другими пользователями, обмениваться контентом и объединяться в сообщества по интересам.</p>
+  <div class="grid g3">
+    <div class="card reveal"><span class="ico">👤</span><h3>Личный профиль</h3><p>Страница пользователя с информацией о себе — цифровой «дом» человека в сети.</p></div>
+    <div class="card reveal"><span class="ico">🕸️</span><h3>Система связей</h3><p>Друзья, подписчики и подписки образуют сеть контактов, которая может насчитывать тысячи людей.</p></div>
+    <div class="card reveal"><span class="ico">📰</span><h3>Лента новостей</h3><p>Контент, отобранный алгоритмами на основе активности, интересов и поведения пользователя.</p></div>
+    <div class="card reveal"><span class="ico">💬</span><h3>Средства общения</h3><p>Личные сообщения, комментарии, реакции, групповые чаты и прямые трансляции.</p></div>
+    <div class="card reveal"><span class="ico">⚙️</span><h3>Алгоритмы</h3><p>Программы, которые анализируют поведение и показывают контент, способный удержать внимание дольше всего.</p></div>
+    <div class="card reveal"><span class="ico">🫧</span><h3>Информационный пузырь</h3><p>Обратная сторона персонализации: пользователь всё чаще видит только то, что совпадает с его взглядами.</p></div>
+  </div>
+</section>
+
+<section id="b3">
+  <span class="num">БЛОК 03</span>
+  <h2>История: от «сетей знакомств» до коротких видео</h2>
+  <p class="lead">За два десятилетия соцсети прошли три больших этапа: сети знакомств 2000-х, эпоха блогинга и визуального контента 2010-х и алгоритмические ленты коротких видео 2020-х.</p>
+  <div class="timeline">
+    <div class="t-item reveal"><div class="year">1997</div><p>SixDegrees.com — первая полноценная социальная сеть: профили, списки друзей, поиск знакомых.</p></div>
+    <div class="t-item reveal"><div class="year">2003–2004</div><p>MySpace и LinkedIn для профессиональных контактов; запуск Facebook Марком Цукербергом.</p></div>
+    <div class="t-item reveal"><div class="year">2005–2006</div><p>Запуск российского проекта «ВКонтакте», YouTube и Twitter. «ВК» быстро стал главной соцсетью России.</p></div>
+    <div class="t-item reveal"><div class="year">2010–2011</div><p>Instagram и WhatsApp, появление Snapchat — начало эпохи визуального контента и мобильных приложений.</p></div>
+    <div class="t-item reveal"><div class="year">2016</div><p>TikTok совершает революцию в коротких видео: алгоритм подбирает контент по интересам, а не по кругу общения.</p></div>
+    <div class="t-item reveal"><div class="year">2020–2026</div><p>Взрывной рост Telegram в России, дистанционное обучение в пандемию, законодательное регулирование соцсетей в разных странах.</p></div>
+  </div>
+</section>
+
+<section id="b4">
+  <span class="num">БЛОК 04</span>
+  <h2>Соцсети в цифрах</h2>
+  <p class="lead">Масштаб явления лучше всего показывают числа. Социальные сети — не просто сервис, а часть повседневного распорядка жизни.</p>
+  <div class="stats">
+    <div class="stat reveal"><div class="val" data-count="5">0</div><div class="lbl">миллиардов пользователей соцсетей в мире</div></div>
+    <div class="stat reveal"><div class="val" data-count="63">0</div><div class="lbl">% населения планеты пользуются соцсетями</div></div>
+    <div class="stat reveal"><div class="val" data-count="140">0</div><div class="lbl">минут в день в среднем проводит пользователь</div></div>
+    <div class="stat reveal"><div class="val" data-count="90">0</div><div class="lbl">% пользователей интернета в России заходят в соцсети</div></div>
+    <div class="stat reveal"><div class="val" data-count="100">0</div><div class="lbl">миллионов человек — аудитория «ВКонтакте»</div></div>
+    <div class="stat reveal"><div class="val" data-count="85">0</div><div class="lbl">миллионов — аудитория Telegram в России</div></div>
+  </div>
+</section>
+
+<section id="b5">
+  <span class="num">БЛОК 05</span>
+  <h2>Влияние: две стороны одной медали</h2>
+  <p class="lead">Соцсети — мощный инструмент, который усиливает как лучшие, так и худшие стороны человека. Они не «хорошие» и не «плохие» сами по себе — всё зависит от того, кто и как ими пользуется.</p>
+  <div class="pc">
+    <div class="col good reveal">
+      <h3>➕ Что даёт обществу</h3>
+      <ul>
+        <li><b>Общение без границ</b> — бесплатная связь с любым уголком мира, поиск одноклассников и единомышленников.</li>
+        <li><b>Образование</b> — научпоп-блогеры, разборы задач, лекции; в 2020-м соцсети спасли дистанционное обучение.</li>
+        <li><b>Самореализация</b> — любой человек может публиковать творчество и находить аудиторию без «пропуска» через редакции.</li>
+        <li><b>Гражданская активность</b> — поиск пропавших, сборы помощи, мгновенное распространение новостей.</li>
+        <li><b>Психологическая поддержка</b> — снижение чувства одиночества, принадлежность к группе.</li>
+        <li><b>Новая экономика</b> — заработок на контенте, продвижение малого бизнеса, новые профессии.</li>
+      </ul>
+    </div>
+    <div class="col bad reveal">
+      <h3>➖ Что отнимает и чему угрожает</h3>
+      <ul>
+        <li><b>Интернет-зависимость</b> — «дофаминовое кольцо»: бесконечная лента и лайки заставляют возвращаться снова и снова.</li>
+        <li><b>Искажённая самооценка</b> — сравнение с чужой «витриной жизни» ведёт к тревожности и неудовлетворённости собой.</li>
+        <li><b>Дезинформация</b> — фейки расходятся в разы быстрее опровержений.</li>
+        <li><b>Кибербуллинг</b> — травля в сети сопровождает жертву круглосуточно; ВОЗ относит её к факторам риска для подростков.</li>
+        <li><b>Клиповое мышление</b> — привычка к короткому контенту снижает способность к длительному сосредоточению.</li>
+        <li><b>Поляризация</b> — «информационные пузыри» отдаляют людей от понимания противоположной стороны.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote">«Ключевой фактор — не сколько времени вы проводите в сети, а как вы её используете: пассивный скроллинг чужих лент вредит, а активное участие — общение, творчество, сообщества — скорее помогает».<span>— вывод главы 2 проекта</span></div>
+</section>
+
+<section id="b6">
+  <span class="num">БЛОК 06</span>
+  <h2>Подростки в центре влияния</h2>
+  <p class="lead">Для подростка соцсети — не развлечение, а среда социализации: там проходят его дружба, конфликты, первые симпатии и поиски себя. Поэтому и последствия — в обе стороны — выражены сильнее всего.</p>
+  <div class="grid g3">
+    <div class="card reveal"><span class="ico">❤️</span><h3>Самооценка через лайки</h3><p>Внешняя оценка делает самооценку неустойчивой и зависимой от чужого мнения.</p></div>
+    <div class="card reveal"><span class="ico">⏰</span><h3>FOMO</h3><p>Страх упустить что-то важное заставляет постоянно проверять ленту и сообщения.</p></div>
+    <div class="card reveal"><span class="ico">😴</span><h3>Сон и учёба</h3><p>Экран перед сном сокращает качество и количество сна — а недосып бьёт по учёбе и настроению.</p></div>
+    <div class="card reveal"><span class="ico">🗣️</span><h3>Живое общение</h3><p>Виртуальный контакт частично заменяет навыки офлайн-взаимодействия: чтение эмоций, умение слушать.</p></div>
+    <div class="card reveal"><span class="ico">🛡️</span><h3>Уязвимость к травле</h3><p>Жертвами кибербуллинга чаще всего становятся подростки, и последствия для них тяжелее.</p></div>
+    <div class="card reveal"><span class="ico">🤝</span><h3>Роль взрослых</h3><p>Запреты работают плохо; эффективнее доверительный разговор, лимиты экранного времени и критическое мышление.</p></div>
+  </div>
+</section>
+
+<section id="b7">
+  <span class="num">БЛОК 07</span>
+  <h2>Информационная безопасность</h2>
+  <p class="lead">Соцсети собирают о пользователе огромный объём данных: имя, возраст, интересы, геолокацию, историю просмотров. Эта информация используется рекламными системами — но может стать добычей и злоумышленников.</p>
+  <div class="tablewrap reveal">
+    <table>
+      <thead><tr><th>Угроза</th><th>Как выглядит</th><th>Как защититься</th></tr></thead>
+      <tbody>
+        <tr><td>Мошенничество</td><td>Фейковые конкурсы, «выигрыши», просьбы о переводе от имени друзей</td><td>Не переходить по подозрительным ссылкам, перезванивать человеку напрямую</td></tr>
+        <tr><td>Кража аккаунта</td><td>Поддельные страницы входа, фишинг</td><td>Сложные пароли и двухфакторная аутентификация</td></tr>
+        <tr><td>Шантаж</td><td>Угрозы публикацией личных фото и переписки</td><td>Немедленно обращаться к взрослым и в поддержку платформы</td></tr>
+        <tr><td>Цифровой след</td><td>Удалённая публикация сохраняется в копиях и «напоминает о себе» через годы</td><td>Ограничивать личные данные, геолокацию и расписание</td></tr>
+        <tr><td>Навязчивый таргетинг</td><td>Реклама, манипулирующая уязвимостями — особенно подростковыми</td><td>Закрытый профиль и регулярная проверка настроек приватности</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="b8">
+  <span class="num">БЛОК 08</span>
+  <h2>Экономика внимания</h2>
+  <p class="lead">Соцсети породили целую индустрию. Основной источник дохода платформ — реклама, а её эффективность обеспечивается детальными данными о пользователях: на цифровую рекламу уже уходит больше половины всех рекламных расходов в мире.</p>
+  <div class="grid g3">
+    <div class="card reveal"><span class="ico">📈</span><h3>Блогинг и инфлюенс-маркетинг</h3><p>Лидеры мнений рекламируют товары часто эффективнее классической рекламы — потому что им доверяют.</p></div>
+    <div class="card reveal"><span class="ico">🏪</span><h3>Малый бизнес</h3><p>Компании продвигаются без дорогих рекламных кампаний: покупатель сначала ищет бренд в сети.</p></div>
+    <div class="card reveal"><span class="ico">💼</span><h3>Новые профессии</h3><p>SMM-специалист, таргетолог, контент-мейкер, копирайтер, видеомонтажёр, комьюнити-менеджер, веб-аналитик.</p></div>
+    <div class="card reveal"><span class="ico">🎓</span><h3>Онлайн-образование</h3><p>Курсы, вебинары и экспертные каналы — знания стали товаром, доступным из любой точки.</p></div>
+    <div class="card reveal"><span class="ico">🛒</span><h3>Лайв-коммерция</h3><p>Продажи товаров прямо во время эфиров и через сторис — новые форматы торговли.</p></div>
+    <div class="card reveal"><span class="ico">🔥</span><h3>Обратная сторона</h3><p>Гонка за кликабельность, ложные обещания «гуру» и выгорание блогеров под давлением алгоритмов.</p></div>
+  </div>
+</section>
+
+<section id="b9">
+  <span class="num">БЛОК 09</span>
+  <h2>Практическая часть: анкетирование</h2>
+  <p class="lead">Для проверки гипотезы было проведено анонимное анкетирование обучающихся. Анкета из 8 вопросов показала: соцсети — повседневная среда практически всех школьников, а главные проблемы, которые они отмечают сами, — потеря контроля над временем и столкновение с недостоверной информацией.</p>
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3>📊 Ключевые результаты опроса</h3>
+      <div class="bar-row"><div class="b-lbl"><span>Пользуются соцсетями</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+      <div class="bar-row"><div class="b-lbl"><span>Проводят в сети более 4 часов в день</span><span>25%</span></div><div class="bar"><i data-w="25"></i></div></div>
+      <div class="bar-row"><div class="b-lbl"><span>Чувствуют усталость после долгого скроллинга</span><span>47%</span></div><div class="bar"><i data-w="47"></i></div></div>
+      <div class="bar-row"><div class="b-lbl"><span>Сталкивались с фейками</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+      <div class="bar-row"><div class="b-lbl"><span>Проводят больше времени, чем хотели бы</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">* Данные примерные — подставьте результаты своего класса.</p>
+    </div>
+    <div class="card reveal">
+      <h3>🧪 Выводы исследования</h3>
+      <p>1. Соцсети стали повседневной средой практически для всех школьников — полностью отказаться от них невозможно и не нужно.</p>
+      <p style="margin-top:10px">2. Самая распространённая проблема — неумеренное время в сети: многие сами признают, что тратят на соцсети больше, чем планировали.</p>
+      <p style="margin-top:10px">3. Опасности сети — фейки, травля, информационная перегрузка — знакомы школьникам на личном опыте, а не понаслышке.</p>
+      <p style="margin-top:10px;color:var(--accent2)"><b>4. Гипотеза подтвердилась:</b> соцсети расширяют возможности, но при неумеренном использовании снижают самочувствие и продуктивность.</p>
+    </div>
+  </div>
+</section>
+
+<section id="b10">
+  <span class="num">БЛОК 10</span>
+  <h2>8 правил цифровой гигиены</h2>
+  <p class="lead">Простые правила, которые превращают социальные сети из «пожирателя времени» в удобный инструмент.</p>
+  <div class="recs">
+    <div class="rec reveal"><div><b>Устанавливайте лимит времени</b><p>Используйте «Цифровое благополучие» или «Экранное время», чтобы ограничить соцсети 1–2 часами в день.</p></div></div>
+    <div class="rec reveal"><div><b>Отключайте лишние уведомления</b><p>Оставьте только сообщения от людей — не от лайков и новых публикаций.</p></div></div>
+    <div class="rec reveal"><div><b>Не берите телефон в кровать</b><p>Просмотр ленты перед сном ухудшает засыпание; завершайте день чтением книги.</p></div></div>
+    <div class="rec reveal"><div><b>Проверяйте информацию</b><p>Прежде чем поверить или переслать новость, сверьте её в нескольких независимых источниках.</p></div></div>
+    <div class="rec reveal"><div><b>Настройте приватность</b><p>Закройте профиль от незнакомцев, ограничьте геолокацию, включите двухфакторную аутентификацию.</p></div></div>
+    <div class="rec reveal"><div><b>Не спорьте с троллями</b><p>При травле сохраняйте скриншоты, блокируйте агрессора и обращайтесь к взрослым или в поддержку платформы.</p></div></div>
+    <div class="rec reveal"><div><b>Проводите «цифровые паузы»</b><p>Время без телефона — на прогулке, за едой, перед сном. Полезно устраивать «день без ленты».</p></div></div>
+    <div class="rec reveal"><div><b>Подписывайтесь осознанно</b><p>Очищайте ленту от контента, который вызывает тревогу и зависть, добавляйте науку, спорт и творчество.</p></div></div>
+  </div>
+</section>
+
+<section id="b11">
+  <div class="final reveal">
+    <h2>Заключение</h2>
+    <p>Социальные сети — не «зло» и не «чудо», а <b>инструмент, эффект которого зависит от пользователя</b>. Человек, который умеет управлять своим временем, критически оценивать информацию и заботиться о безопасности, получает от соцсетей пользу; человек, который плывёт по течению алгоритмической ленты, рискует.</p>
+    <p style="margin-top:14px">Поэтому важнейшая компетенция современного человека — не «умение пользоваться соцсетями», а <b>умение пользоваться ими осознанно</b>.</p>
+    <div style="margin-top:26px"><a class="btn primary" href="#top">↑ В начало</a></div>
+  </div>
+</section>
+
+<footer>
+  Индивидуальный проект «Влияние социальных сетей на современное общество» · 2026<br>
+  Материалы проекта могут использоваться на классных часах и родительских собраниях.
+  <br><a class="up" href="#top">Наверх</a>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const secs=[...document.querySelectorAll('section[id],header')];
+  const links=[...document.querySelectorAll('nav a')];
+  const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>io2.observe(s));
+  const io3=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=+el.dataset.count;let cur=0;const step=Math.max(1,Math.round(target/60));const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t)}el.textContent=cur+(target>=5&&target<=100?'%':'').replace('%','');el.textContent=cur+(el.dataset.suffix||'');},18);io3.unobserve(el);}),{threshold:.5});
+  document.querySelectorAll('.stat .val').forEach(el=>io3.observe(el));
+  const io4=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';io4.unobserve(e.target)}}),{threshold:.4});
+  document.querySelectorAll('.bar i').forEach(el=>io4.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Кэш и служебные файлы редакторов
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Зависимости и сборки (если появятся)
+node_modules/
+dist/
